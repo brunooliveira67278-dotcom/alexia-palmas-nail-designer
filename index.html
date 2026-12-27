@@ -61,29 +61,14 @@
       <div class="field"><label for="date">Data desejada</label><input id="date" type="date" required></div>
       <div class="field"><label for="time">Horário desejado</label><select id="time" required><option value="">Selecione</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option></select></div>
       <p class="booking-note">Atendimento de segunda a sábado, das 9h às 19h. Intervalo de almoço: 12h às 13h. O horário será confirmado diretamente pelo WhatsApp.</p>
-      <button class="btn" type="submit">Continuar pelo WhatsApp</button>
+      <button class="btn" type="submit">Confirmar agendamento</button>
     </form>
   </div></section>
   <section class="contact" id="contatos"><div class="wrap"><div class="section-head"><div class="eyebrow">Estamos à disposição</div><h2>Contatos</h2><p>Fale diretamente com a Alexia para tirar dúvidas e saber mais sobre os procedimentos.</p></div><div class="contact-card"><div><div class="eyebrow">WhatsApp profissional</div><div class="contact-number">(21) 98722-9316</div><p>Atendimento e informações sobre agendamentos.</p></div><a class="btn" href="https://wa.me/5521987229316" target="_blank" rel="noopener">Falar pelo WhatsApp</a></div></div></section>
   <section class="location" id="localizacao"><div class="wrap"><div class="location-box"><div><div class="eyebrow">Venha nos visitar</div><h3>Estamos em Cordovil</h3><p>Rua Cinco Rios, Edifício Santa Tereza, Loja 1 — Cordovil, Rio de Janeiro/RJ.<br>Próximo à praça, ao lado do Pedeyaki Sushi.</p></div><a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Rua+Cinco+Rios+Edificio+Santa+Tereza+Loja+1+Cordovil+Rio+de+Janeiro" target="_blank" rel="noopener">Ver localização</a></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> Alexia Palmas Nail Designer</span><span>Feito com carinho · Cordovil, Rio de Janeiro</span></div></footer>
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const dateInput = document.getElementById('date');
-  const today = new Date(); const localToday = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-  dateInput.min = localToday;
-  document.getElementById('bookingForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    const name=document.getElementById('name').value.trim();
-    const phone=document.getElementById('phone').value.trim();
-    const service=document.getElementById('service').value;
-    const date=document.getElementById('date').value;
-    const time=document.getElementById('time').value;
-    if(!name||!phone||!service||!date||!time)return;
-    const [y,m,d]=date.split('-');
-    const msg='Olá! Meu nome é '+name+'. Gostaria de solicitar um agendamento.\nServiço: '+service+'\nData desejada: '+d+'/'+m+'/'+y+'\nHorário desejado: '+time+'\nMeu WhatsApp: '+phone;
-    window.open('https://wa.me/5521987229316?text='+encodeURIComponent(msg),'_blank','noopener');
-  });
-</script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="booking.js"></script>
 </body></html>
