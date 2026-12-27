@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4eee8">
+  <meta name="description" content="Alexia Palmas Nail Designer — manicure, pedicure, alongamento e cuidado com as unhas em Cordovil, Rio de Janeiro.">
+  <title>Alexia Palmas | Nail Designer</title>
+  <style>
+    :root{--ink:#29231f;--muted:#786e67;--cream:#f7f3ef;--sand:#e8ddd3;--rose:#c9aa98;--white:#fffdfa;--line:#e8dfd8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#fffdfaee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border:1px solid var(--rose);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:20px;color:#8c6e5e}
+    .brand-name{font-family:Georgia,serif;font-size:18px;line-height:1.1;letter-spacing:.03em}.brand-sub{display:block;font:10px Arial,sans-serif;letter-spacing:.24em;color:var(--muted);margin-top:5px}
+    nav{display:flex;gap:26px;font-size:13px;color:var(--muted)}nav a:hover{color:var(--ink)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:2px;background:var(--ink);color:white;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:.2s;border:1px solid var(--ink);cursor:pointer}.btn:hover{background:#59473d;border-color:#59473d}.btn.light{background:transparent;color:var(--ink);border-color:#bba99b}
+    .hero{background:var(--cream);overflow:hidden}.hero-grid{min-height:590px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px;padding-top:65px;padding-bottom:65px}
+    .eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#987967}.hero h1{font:normal clamp(46px,6vw,76px)/1.04 Georgia,serif;margin:18px 0 20px;max-width:600px}.hero h1 em{font-weight:normal;color:#9b7967}.hero p{max-width:460px;color:var(--muted);font-size:15px;margin-bottom:30px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-art{height:440px;position:relative;display:grid;place-items:center}.art-frame{width:min(390px,90%);height:410px;border-radius:190px 190px 4px 4px;background:linear-gradient(145deg,#e4d4c8,#c7a997);position:relative;overflow:hidden;display:grid;place-items:center}.art-frame:before{content:"";position:absolute;width:250px;height:330px;border:1px solid #fff8;transform:rotate(18deg);border-radius:48% 48% 8% 8%;top:65px}.art-circle{position:absolute;width:235px;height:235px;border-radius:50%;background:#f6eee7;top:76px;left:50%;transform:translateX(-50%)}.art-copy{position:relative;text-align:center;margin-top:140px;color:#695348}.art-copy strong{display:block;font:normal 46px Georgia,serif}.art-copy span{font-size:9px;letter-spacing:.3em}
+    section{padding:88px 0}.section-head{text-align:center;max-width:610px;margin:0 auto 42px}.section-head h2{font:normal clamp(34px,4vw,48px) Georgia,serif;margin:10px 0}.section-head p{color:var(--muted);font-size:14px}
+    .services{background:#fff}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{padding:28px 25px;border:1px solid var(--line);background:#fffdfa;min-height:190px;display:flex;flex-direction:column}.service small{color:#a18270;letter-spacing:.16em;text-transform:uppercase;font-size:9px}.service h3{font:normal 23px Georgia,serif;margin:13px 0 7px}.service p{font-size:13px;color:var(--muted);margin:0}.duration{margin-top:auto;padding-top:20px;font-size:11px;color:#8b7668}
+    .about{background:var(--cream)}.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}.about-art{height:390px;background:linear-gradient(150deg,#e9ddd4,#cbb4a5);display:grid;place-items:center;color:#fff}.about-art span{font:italic 42px Georgia,serif}.about h2{font:normal 46px/1.1 Georgia,serif;margin:12px 0 20px}.about p{color:var(--muted);font-size:14px}
+    .booking{background:#302923;color:#fff}.booking .section-head p{color:#d4c8bf}.booking-card{max-width:720px;margin:auto;padding:34px;background:#fffdfa;color:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}input,select{width:100%;padding:13px;border:1px solid var(--line);background:white;color:var(--ink);font:14px Arial} .booking-note{font-size:11px;color:var(--muted);grid-column:1/-1;margin:0}.booking-card .btn{grid-column:1/-1;width:100%}
+    .location{background:#fff}.location-box{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:34px;border:1px solid var(--line)}.location h3{font:normal 27px Georgia,serif;margin:0 0 8px}.location p{color:var(--muted);font-size:13px;margin:0}
+    footer{background:#f4eee8;padding:30px 0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:760px){nav{display:none}.hero-grid,.about-grid{grid-template-columns:1fr;gap:25px}.hero-grid{padding-top:55px}.hero-art{height:350px}.art-frame{height:330px}.service-grid{grid-template-columns:1fr 1fr}.about-art{height:280px}.location-box{display:block}.location-box .btn{margin-top:22px}}
+    @media(max-width:480px){.service-grid{grid-template-columns:1fr}.booking-card{grid-template-columns:1fr;padding:22px}.field.full,.booking-note,.booking-card .btn{grid-column:auto}.hero h1{font-size:49px}.wrap{width:min(100% - 30px,1120px)}section{padding:65px 0}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#inicio"><span class="brand-mark">A</span><span class="brand-name">Alexia Palmas<span class="brand-sub">NAIL DESIGNER</span></span></a>
+  <nav><a href="#servicos">Serviços</a><a href="#sobre">O espaço</a><a href="#localizacao">Localização</a></nav>
+  <a class="btn" href="#agendar">Agendar horário</a>
+</div></header>
+<main>
+  <section class="hero" id="inicio"><div class="wrap hero-grid">
+    <div><div class="eyebrow">Beleza nos detalhes · Cordovil, RJ</div><h1>Seu momento de <em>cuidado</em> começa aqui.</h1><p>Unhas bem cuidadas, beleza que combina com você e um atendimento pensado para tornar cada visita especial.</p><div class="actions"><a class="btn" href="#agendar">Quero agendar</a><a class="btn light" href="#servicos">Conhecer serviços</a></div></div>
+    <div class="hero-art" aria-label="Composição decorativa em tons nude"><div class="art-frame"><div class="art-circle"></div><div class="art-copy"><strong>AP</strong><span>NAIL DESIGNER</span></div></div></div>
+  </div></section>
+  <section class="services" id="servicos"><div class="wrap"><div class="section-head"><div class="eyebrow">Cuidado em cada detalhe</div><h2>Nossos serviços</h2><p>Escolha o cuidado ideal para você. Os tempos indicados ajudam a organizar seu atendimento.</p></div>
+    <div class="service-grid">
+      <article class="service"><small>01 · Alongamento</small><h3>Alongamento de molde F1</h3><p>Alongamento com acabamento elegante e delicado.</p><div class="duration">Duração aproximada: 2 horas</div></article>
+      <article class="service"><small>02 · Tratamento</small><h3>Banho de gel</h3><p>Mais resistência e brilho para suas unhas naturais.</p><div class="duration">Duração aproximada: 1h20</div></article>
+      <article class="service"><small>03 · Alongamento</small><h3>Postiça Realista</h3><p>Visual natural com praticidade e beleza.</p><div class="duration">Duração aproximada: 1h20</div></article>
+      <article class="service"><small>04 · Manicure</small><h3>Mãos simples</h3><p>Cuidado essencial para mãos bonitas e bem cuidadas.</p><div class="duration">Duração aproximada: 40 minutos</div></article>
+      <article class="service"><small>05 · Pedicure</small><h3>Pés simples</h3><p>Um momento de cuidado e bem-estar para seus pés.</p><div class="duration">Duração aproximada: 1 hora</div></article>
+      <article class="service"><small>06 · Criatividade</small><h3>Nail Art</h3><p>Detalhes artísticos para expressar seu estilo.</p><div class="duration">Duração a combinar</div></article>
+      <article class="service"><small>07 · Manutenção</small><h3>Manutenção</h3><p>Manutenção para preservar a beleza do procedimento.</p><div class="duration">Duração aproximada: 1h20</div></article>
+    </div>
+  </div></section>
+  <section class="about" id="sobre"><div class="wrap about-grid"><div class="about-art"><span>Alexia Palmas</span></div><div><div class="eyebrow">Um espaço para você</div><h2>Beleza, delicadeza e autoestima.</h2><p>Cada atendimento é uma oportunidade de desacelerar e dedicar um tempo a você. Aqui, valorizamos o cuidado, os detalhes e um resultado que tenha a sua personalidade.</p><p>Será um prazer receber você!</p><a class="btn" href="#agendar">Agendar meu momento</a></div></div></section>
+  <section class="booking" id="agendar"><div class="wrap"><div class="section-head"><div class="eyebrow">Vamos reservar seu momento?</div><h2>Solicite seu agendamento</h2><p>Preencha os dados e continue pelo WhatsApp para combinar seu horário.</p></div>
+    <form class="booking-card" id="bookingForm">
+      <div class="field full"><label for="service">Serviço desejado</label><select id="service" required><option value="">Selecione um serviço</option><option>Alongamento de molde F1</option><option>Banho de gel</option><option>Postiça Realista</option><option>Mãos simples</option><option>Pés simples</option><option>Nail Art</option><option>Manutenção</option></select></div>
+      <div class="field"><label for="name">Seu nome</label><input id="name" required placeholder="Como podemos chamar você?"></div>
+      <div class="field"><label for="phone">Seu WhatsApp</label><input id="phone" required inputmode="tel" placeholder="(21) 99999-9999"></div>
+      <div class="field"><label for="date">Data desejada</label><input id="date" type="date" required></div>
+      <div class="field"><label for="time">Horário desejado</label><select id="time" required><option value="">Selecione</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option></select></div>
+      <p class="booking-note">Atendimento de segunda a sábado, das 9h às 19h. Intervalo de almoço: 12h às 13h. O horário será confirmado diretamente pelo WhatsApp.</p>
+      <button class="btn" type="submit">Continuar pelo WhatsApp</button>
+    </form>
+  </div></section>
+  <section class="location" id="localizacao"><div class="wrap"><div class="location-box"><div><div class="eyebrow">Venha nos visitar</div><h3>Estamos em Cordovil</h3><p>Rua Cinco Rios, Edifício Santa Tereza, Loja 1 — Cordovil, Rio de Janeiro/RJ.<br>Próximo à praça, ao lado do Pedeyaki Sushi.</p></div><a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Rua+C cinco+Rios+Edificio+Santa+Tereza+Loja+1+Cordovil+Rio+de+Janeiro" target="_blank" rel="noopener">Ver localização</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Alexia Palmas Nail Designer</span><span>Feito com carinho · Cordovil, Rio de Janeiro</span></div></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const dateInput = document.getElementById('date');
+  const today = new Date(); const localToday = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  dateInput.min = localToday;
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name=document.getElementById('name').value.trim();
+    const phone=document.getElementById('phone').value.trim();
+    const service=document.getElementById('service').value;
+    const date=document.getElementById('date').value;
+    const time=document.getElementById('time').value;
+    if(!name||!phone||!service||!date||!time)return;
+    const [y,m,d]=date.split('-');
+    const msg='Olá! Meu nome é '+name+'. Gostaria de solicitar um agendamento.\nServiço: '+service+'\nData desejada: '+d+'/'+m+'/'+y+'\nHorário desejado: '+time+'\nMeu WhatsApp: '+phone;
+    window.open('https://wa.me/5521987229316?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+</script>
+</body></html>
