@@ -23,7 +23,7 @@
   }
   document.querySelectorAll('.service[data-service]').forEach(card=>{
    const serviceName=card.dataset.service;
-   const category=Object.keys(categoryNames).find(k=>categoryNames[k]===serviceName);
+   const serviceCategories={'Alongamento de molde F1':'molde-f1','Banho de gel':'banho-de-gel','Mãos simples':'maos-simples','Postiça Realista':'postica-realista','Manutenção':'manutencao-gel','Nail Art':'nail-art','Pés simples':'pes-simples'};const category=serviceCategories[serviceName];
    if(!category)return;
    const matches=photos.filter(x=>x.category===category);
    if(!matches.length)return;
