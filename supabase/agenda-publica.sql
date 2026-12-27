@@ -95,3 +95,55 @@ $$;
 
 revoke all on function public.create_public_appointment(uuid,text,text,timestamptz) from public;
 grant execute on function public.create_public_appointment(uuid,text,text,timestamptz) to anon, authenticated;
+
+
+-- Consulta somente os horários livres, sem expor dados pessoais ou reservas.
+create or replace function public.get_public_availability(
+  p_date date,
+  p_service_id uuid
+)
+returns table(slot text)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_duration integer;
+  v_start timestamptz;
+  v_end timestamptz;
+  v_hour integer;
+begin
+  select s.duration_minutes into v_duration
+  from public.services s
+  where s.id = p_service_id and s.active = true;
+  if v_duration is null or v_duration < 1 then
+    return;
+  end if;
+  if p_date < (now() at time zone 'America/Sao_Paulo')::date
+     or extract(isodow from p_date) > 6 then
+    return;
+  end if;
+  for v_hour in 9..18 loop
+    if v_hour = 12 then continue; end if;
+    v_start := (p_date + make_time(v_hour,0,0)) at time zone 'America/Sao_Paulo';
+    v_end := v_start + make_interval(mins => v_duration);
+    if (v_end at time zone 'America/Sao_Paulo')::time > time '19:00'
+       or (v_hour < 12 and (v_end at time zone 'America/Sao_Paulo')::time > time '12:00') then
+      continue;
+    end if;
+    if v_start <= now() then continue; end if;
+    if not exists (
+      select 1 from public.appointments a
+      where a.status <> 'cancelled' and a.start_at < v_end and a.end_at > v_start
+    ) and not exists (
+      select 1 from public.blocked_times b
+      where b.start_at < v_end and b.end_at > v_start
+    ) then
+      slot := to_char(v_start at time zone 'America/Sao_Paulo','HH24:MI');
+      return next;
+    end if;
+  end loop;
+end;
+$$;
+revoke all on function public.get_public_availability(date,uuid) from public;
+grant execute on function public.get_public_availability(date,uuid) to anon, authenticated;
