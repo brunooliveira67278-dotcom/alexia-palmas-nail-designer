@@ -31,7 +31,7 @@ begin
   if p_full_name is null or length(trim(p_full_name)) < 2 then
     raise exception 'Informe seu nome completo.';
   end if;
-  if p_whatsapp is null or length(regexp_replace(p_whatsapp, '\\D', '', 'g')) < 10 then
+  if p_whatsapp is null or length(regexp_replace(p_whatsapp, '[^0-9]', '', 'g')) < 10 then
     raise exception 'Informe um WhatsApp válido.';
   end if;
   if p_start_at is null or p_start_at <= now() then
@@ -79,7 +79,7 @@ begin
   end if;
 
   insert into public.clients (full_name, whatsapp)
-  values (trim(p_full_name), regexp_replace(p_whatsapp, '\\D', '', 'g'))
+  values (trim(p_full_name), regexp_replace(p_whatsapp, '[^0-9]', '', 'g'))
   on conflict (whatsapp) do update
     set full_name = excluded.full_name,
         updated_at = now()
