@@ -21,6 +21,38 @@
    dots?.querySelectorAll('.slide-dot').forEach((d,i)=>d.addEventListener('click',()=>show(i)));
    if(slides.length>1)setInterval(()=>show((index+1)%slides.length),4500);
   }
+  // Visualizador ampliado das fotos dos serviços (lightbox)
+  if(!document.getElementById('service-photo-lightbox')){
+   const style=document.createElement('style');
+   style.textContent=`
+    .service-photos img{cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+    .service-photos img:hover{transform:scale(1.035);box-shadow:0 5px 18px #29231f24}
+    .photo-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(20,16,14,.92);display:none;align-items:center;justify-content:center;padding:65px 22px 25px}
+    .photo-lightbox.is-open{display:flex}
+    .photo-lightbox img{display:block;max-width:min(94vw,1200px);max-height:88vh;width:auto;height:auto;object-fit:contain;box-shadow:0 12px 45px #0006;border-radius:3px}
+    .photo-lightbox-close{position:absolute;top:14px;right:20px;width:48px;height:48px;border:1px solid #ffffff80;border-radius:50%;background:#fff;color:#29231f;font:32px/1 Arial;cursor:pointer;display:grid;place-items:center}
+    .photo-lightbox-close:hover{background:#e8ddd3}
+    body.photo-lightbox-open{overflow:hidden}
+    @media(max-width:600px){.photo-lightbox{padding:65px 10px 18px}.photo-lightbox img{max-width:96vw;max-height:84vh}.photo-lightbox-close{top:10px;right:12px}}
+   `;
+   document.head.appendChild(style);
+   const modal=document.createElement('div');
+   modal.className='photo-lightbox';modal.id='service-photo-lightbox';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Foto ampliada');
+   modal.innerHTML='<button class="photo-lightbox-close" type="button" aria-label="Fechar foto">&times;</button><img alt="">';
+   document.body.appendChild(modal);
+   const enlarged=modal.querySelector('img'),close=()=>{modal.classList.remove('is-open');document.body.classList.remove('photo-lightbox-open');enlarged.removeAttribute('src');};
+   modal.querySelector('.photo-lightbox-close').addEventListener('click',close);
+   modal.addEventListener('click',e=>{if(e.target===modal)close();});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
+   document.addEventListener('click',e=>{
+    const thumb=e.target.closest('.service-photos img');
+    if(!thumb)return;
+    e.preventDefault();e.stopPropagation();
+    enlarged.src=thumb.currentSrc||thumb.src;enlarged.alt=thumb.alt||'Foto de serviço';
+    modal.classList.add('is-open');document.body.classList.add('photo-lightbox-open');
+    modal.querySelector('.photo-lightbox-close').focus();
+   },true);
+  }
   document.querySelectorAll('.service[data-service]').forEach(card=>{
    const serviceName=card.dataset.service;
    const serviceCategories={'Alongamento de molde F1':'molde-f1','Banho de gel':'banho-de-gel','Mãos simples':'maos-simples','Postiça Realista':'postica-realista','Manutenção':'manutencao-gel','Nail Art':'nail-art','Pés simples':'pes-simples'};const category=serviceCategories[serviceName];
