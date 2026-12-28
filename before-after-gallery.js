@@ -24,8 +24,8 @@
  async function init(){
   const {data,error}=await db.from('before_after_gallery').select('id,title,description,before_path,after_path,sort_order').eq('is_active',true).order('sort_order').order('created_at',{ascending:false});
   if(error||!data?.length)return;
-  const section=document.createElement('section');section.className='ba-gallery';section.id='antes-depois';
-  section.innerHTML='<div class="wrap"><div class="section-head"><div class="eyebrow">Resultados reais · cuidado em cada detalhe</div><h2>Antes e Depois</h2><p>Veja a transformação de cada trabalho, com as imagens apresentadas por inteiro.</p></div><div class="ba-grid"></div></div>';
+  const section=document.createElement('section');section.className='ba-gallery';section.id='fotos';
+  section.innerHTML='<div class="wrap"><div class="section-head"><div class="eyebrow">Resultados reais · cuidado em cada detalhe</div><h2>Fotos</h2><p>Conheça alguns dos trabalhos realizados no espaço.</p></div><div class="ba-grid"></div></div>';
   const grid=section.querySelector('.ba-grid');
   data.forEach(item=>{
    const before=urlFor(item.before_path),after=urlFor(item.after_path);
