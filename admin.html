@@ -55,14 +55,14 @@ async function appointments(){
    if(!phone){alert('O atendimento foi cancelado, mas esta cliente não tem WhatsApp cadastrado. Atualize o cadastro para enviar a mensagem.');}
    button.disabled=true;button.textContent='Cancelando...';
    const {error:cancelError}=await db.from('appointments').update({status:'cancelled'}).eq('id',item.id).eq('status','confirmed');
-   if(cancelError){alert('Não foi possível cancelar: '+cancelError.message);button.disabled=false;button.textContent='Desmarcar';return}
+   if(cancelError){if(whatsappWindow)whatsappWindow.close();alert('Não foi possível cancelar: '+cancelError.message);button.disabled=false;button.textContent='Desmarcar';return}
    item.status='cancelled';draw();
    if(phone){
     const date=new Date(item.start_at);
     const dateText=date.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
     const timeText=date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
     const message='Olá, '+(item.clients?.full_name||'tudo bem')+'! Aqui é do studio Alexia Palmas Nail Designer. Informamos que seu agendamento de '+(item.services?.name||'atendimento')+', marcado para '+dateText+' às '+timeText+', precisou ser cancelado.'+(reason.trim()?' Motivo: '+reason.trim()+'.':'')+' Pedimos desculpas pelo transtorno. Para combinar um novo horário, é só responder esta mensagem.';
-    window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener');
+    if(whatsappWindow)whatsappWindow.location.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
    }
    alert('Atendimento cancelado. '+(phone?'O WhatsApp foi aberto com a mensagem pronta; confira e toque em Enviar.':'Nenhuma mensagem foi aberta porque falta o WhatsApp da cliente.'));
   });
