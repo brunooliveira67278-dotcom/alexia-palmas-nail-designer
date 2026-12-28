@@ -15,9 +15,9 @@
   const shell=document.querySelector('.slide-shell');
   const dots=document.querySelector('.slide-dots');
   if(shell&&slides.length){
-   shell.classList.add('has-slides');shell.innerHTML='<img class="active" src="'+slides[0].url+'" alt="'+esc(slides[0].alt_text||slides[0].title)+'"><div class="slide-caption">'+esc(slides[0].title||'Alexia Palmas · Nail Designer')+'</div>';
+   shell.classList.add('has-slides');shell.innerHTML='<img class="active" src="'+slides[0].url+'" alt="'+esc(slides[0].alt_text||slides[0].title||'Trabalho de nail designer')+'">';
    if(dots){dots.innerHTML=slides.map((x,i)=>'<button class="slide-dot '+(i===0?'active':'')+'" type="button" aria-label="Ver foto '+(i+1)+'"></button>').join('');}
-   let index=0;const show=i=>{index=i;shell.querySelector('img').src=slides[i].url;shell.querySelector('img').alt=slides[i].alt_text||slides[i].title||'Trabalho de nail designer';shell.querySelector('.slide-caption').textContent=slides[i].title||'Alexia Palmas · Nail Designer';dots?.querySelectorAll('.slide-dot').forEach((d,j)=>d.classList.toggle('active',j===i));};
+   let index=0;const show=i=>{index=i;shell.querySelector('img').src=slides[i].url;shell.querySelector('img').alt=slides[i].alt_text||slides[i].title||'Trabalho de nail designer';dots?.querySelectorAll('.slide-dot').forEach((d,j)=>d.classList.toggle('active',j===i));};
    dots?.querySelectorAll('.slide-dot').forEach((d,i)=>d.addEventListener('click',()=>show(i)));
    if(slides.length>1)setInterval(()=>show((index+1)%slides.length),4500);
   }
