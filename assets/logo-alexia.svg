@@ -1,9 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330">
-<rect width="520" height="330" fill="#f7f3ef"/>
-<g fill="none" stroke="#29231f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M224 22l-24-17m24 17 19 20m-19-20 36-11"/>
-<path d="M225 27c-10 14-22 29-28 43-5 12-3 26 6 34 8 8 17 5 23-3l22-31c4-6 11-8 16-4 5 4 5 11 1 17l-24 37c-6 10-1 22 10 24 7 1 13-3 17-9l28-40c5-7 13-8 18-3 5 5 4 12-1 19l-31 44c-6 9-3 20 7 24 8 3 15-1 20-8l25-35c5-7 13-8 18-3 5 5 4 12-1 19l-26 39c-13 20-30 34-53 39-27 6-56-3-76-23l-32-32c-9-9-10-22-2-30 8-8 20-7 29 1l19 17"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+<title id="title">Alexia Palmas Nail Designer</title>
+<desc id="desc">Logotipo com desenho linear de uma mão segurando um pincel de nail designer acima do nome Alexia Palmas.</desc>
+<rect width="900" height="620" fill="#f7f3ef"/>
+<g fill="none" stroke="#211c19" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- pincel -->
+  <path d="M448 34 L526 139"/>
+  <path d="M439 25 L454 14 L537 126 L522 139 Z"/>
+  <path d="M439 25 L426 10 L440 2 L454 14"/>
+  <path d="M526 139 L545 164"/>
+  <!-- mão segurando o pincel -->
+  <path d="M526 145 C545 157 557 174 563 194 L577 238 C581 251 575 263 563 267 C552 271 541 264 536 252 L520 216"/>
+  <path d="M520 216 C535 238 548 260 554 281 C558 295 551 307 539 310 C527 313 517 305 511 293 L485 246"/>
+  <path d="M485 246 C500 275 516 303 522 326 C526 340 518 352 505 355 C493 358 482 350 477 338 L451 285"/>
+  <path d="M451 285 C463 312 476 341 480 362 C483 377 474 388 461 389 C448 390 439 381 435 368 L416 316"/>
+  <path d="M416 316 C420 344 428 377 424 401 C421 416 409 423 396 419 C383 415 379 404 380 390 L376 348"/>
+  <path d="M376 348 C362 331 348 318 334 303 C323 291 323 275 333 266 C344 255 359 260 371 271 L399 298"/>
+  <path d="M399 298 C385 277 372 257 360 239 C352 226 357 212 369 207 C381 202 393 209 401 221 L431 264"/>
+  <path d="M431 264 C417 240 406 218 395 198 C388 184 394 170 407 166 C420 162 431 171 438 183 L469 235"/>
+  <path d="M469 235 C456 210 447 188 438 167 C432 153 440 140 453 138 C466 136 476 146 482 159 L513 220"/>
+  <path d="M334 303 C325 328 328 355 341 379 C354 403 378 423 407 431 C436 439 466 431 489 414"/>
+  <path d="M341 379 C322 400 311 426 305 455"/>
 </g>
-<text x="260" y="232" text-anchor="middle" font-family="Georgia,serif" font-size="58" fill="#29231f">Alexia Palmas</text>
-<text x="260" y="274" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600" letter-spacing="8" fill="#29231f">NAIL DESIGNER</text>
+<text x="450" y="510" text-anchor="middle" fill="#211c19" font-family="Georgia, 'Times New Roman', serif" font-size="88" letter-spacing="-3">Alexia Palmas</text>
+<text x="450" y="565" text-anchor="middle" fill="#211c19" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" letter-spacing="12">NAIL DESIGNER</text>
 </svg>
