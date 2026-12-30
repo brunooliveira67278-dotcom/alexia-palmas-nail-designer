@@ -23,6 +23,16 @@ alter table public.client_loyalty_cards enable row level security;
 alter table public.client_loyalty_visits enable row level security;
 revoke all on public.client_loyalty_cards, public.client_loyalty_visits from anon, authenticated;
 
+
+drop policy if exists "Admins can read loyalty cards" on public.client_loyalty_cards;
+create policy "Admins can read loyalty cards" on public.client_loyalty_cards
+for select to authenticated
+using (exists(select 1 from public.admin_profiles ap where ap.user_id=auth.uid() and ap.active=true));
+drop policy if exists "Admins can read loyalty visits" on public.client_loyalty_visits;
+create policy "Admins can read loyalty visits" on public.client_loyalty_visits
+for select to authenticated
+using (exists(select 1 from public.admin_profiles ap where ap.user_id=auth.uid() and ap.active=true));
+
 create or replace function public.register_loyalty_client(p_name text,p_whatsapp text,p_birth_date date default null)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_client_id uuid; v_token uuid;
